@@ -26,6 +26,7 @@ func KubeadmConfigTemplate(name, namespace string) *KubeadmConfigTemplateApplyCo
 	b.WithAPIVersion("bootstrap.cluster.x-k8s.io/v1beta2")
 	return b
 }
+
 func (b KubeadmConfigTemplateApplyConfiguration) IsApplyConfiguration() {}
 
 // WithKind sets the Kind field in the declarative configuration to the given value

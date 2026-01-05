@@ -1156,13 +1156,9 @@ func (in *KubeadmConfigList) DeepCopyInto(out *KubeadmConfigList) {
 	in.ListMeta.DeepCopyInto(&out.ListMeta)
 	if in.Items != nil {
 		in, out := &in.Items, &out.Items
-		*out = new([]KubeadmConfig)
-		if **in != nil {
-			in, out := *in, *out
-			*out = make([]KubeadmConfig, len(*in))
-			for i := range *in {
-				(*in)[i].DeepCopyInto(&(*out)[i])
-			}
+		*out = make([]KubeadmConfig, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 }
@@ -1222,13 +1218,9 @@ func (in *KubeadmConfigTemplateList) DeepCopyInto(out *KubeadmConfigTemplateList
 	in.ListMeta.DeepCopyInto(&out.ListMeta)
 	if in.Items != nil {
 		in, out := &in.Items, &out.Items
-		*out = new([]KubeadmConfigTemplate)
-		if **in != nil {
-			in, out := *in, *out
-			*out = make([]KubeadmConfigTemplate, len(*in))
-			for i := range *in {
-				(*in)[i].DeepCopyInto(&(*out)[i])
-			}
+		*out = make([]KubeadmConfigTemplate, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 }

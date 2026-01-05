@@ -279,7 +279,7 @@ type KubeadmConfig struct {
 type KubeadmConfigList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           *[]KubeadmConfig `json:"items,omitempty" yaml:"items,omitempty"`
+	Items           []KubeadmConfig `json:"items" yaml:"items"`
 }
 
 // +kubebuilder:object:root=true
@@ -294,7 +294,7 @@ type KubeadmConfigTemplate struct {
 type KubeadmConfigTemplateList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           *[]KubeadmConfigTemplate `json:"items,omitempty" yaml:"items,omitempty"`
+	Items           []KubeadmConfigTemplate `json:"items" yaml:"items"`
 }
 
 type Local struct {
