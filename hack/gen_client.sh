@@ -2,10 +2,10 @@
 
 set -o errexit -o nounset -o pipefail
 
-# Clone github.com/kubernetes/code-generator v0.34.1
+# Clone github.com/kubernetes/code-generator v0.35.0
 KUBE_CODEGEN_ROOT="$(mktemp -d)"
 trap 'rm -rf "${KUBE_CODEGEN_ROOT}"' EXIT
-git clone --depth 1 --branch v0.34.1 \
+git clone --depth 1 --branch v0.35.0 \
   https://github.com/kubernetes/code-generator.git \
   "${KUBE_CODEGEN_ROOT}"
 
@@ -14,7 +14,7 @@ export GOBIN="$HOME/go/bin"
 export PATH="$GOBIN:$PATH"
 
 # pin code-generator version
-export CODEGEN_VERSION_SPEC="@v0.34.1"
+export CODEGEN_VERSION_SPEC="@v0.35.0"
 
 # Load the functions (defines kube::codegen::gen_client)
 # NOTE: path is KUBE_CODEGEN_ROOT + the script file
